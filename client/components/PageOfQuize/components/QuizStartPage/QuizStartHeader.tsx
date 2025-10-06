@@ -1,0 +1,59 @@
+'use client';
+
+import React from 'react';
+import { faCode, faStopwatch } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import useGlobalContextProvider from '../../ContextApi';
+
+
+// تعريف الأنواع الخاصة بـ Props
+interface QuizStartHeaderProps {
+  parentTimer: number; // نوع الوقت المار من الأب
+}
+
+const QuizStartHeader: React.FC<QuizStartHeaderProps> = ({ parentTimer }) => {
+  const { quizToStartObject } = useGlobalContextProvider();
+  const { selectQuizToStart } = quizToStartObject;
+
+  // تأكد من أن selectQuizToStart غير فارغ قبل استخدامه
+  if (!selectQuizToStart) {
+    return null;
+  }
+
+  // استخراج البيانات من selectQuizToStart
+  const { quizTitle, quizQuestions } = selectQuizToStart;
+
+  return (
+    <div className="flex justify-between">
+      {/* اسم الاختبار */}
+      <div className="flex gap-2 justify-center">
+        <div className="bg-green-700 w-12 h-12 flex items-center justify-center p-2 rounded-md">
+          <FontAwesomeIcon
+            className="text-white"
+            width={25}
+            height={25}
+            icon={faCode}
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <h2 className="font-bold text-xl">{quizTitle}</h2>
+          <span className="font-light text-sm">
+            {quizQuestions.length} Questions
+          </span>
+        </div>
+      </div>
+      {/* المؤقت */}
+      <div className="flex gap-2 items-center">
+        <FontAwesomeIcon
+          className="text-green-700"
+          width={20}
+          height={20}
+          icon={faStopwatch}
+        />
+        <span>00:00:{parentTimer}</span>
+      </div>
+    </div>
+  );
+};
+
+export default QuizStartHeader;
